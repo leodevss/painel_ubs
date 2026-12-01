@@ -1,0 +1,10 @@
+{
+    "name": "Painel UBS - TV",
+    "short_name": "Painel UBS",
+    "start_url": "/tv",
+    "scope": "/tv",
+    "display": "fullscreen",
+    "orientation": "landscape",
+    "background_color": "#06172B",
+    "theme_color": "#06172B"
+}

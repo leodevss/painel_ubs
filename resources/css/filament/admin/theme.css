@@ -1,0 +1,128 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/components/brand-logo.blade.php';
+
+/*
+| Tema do Painel UBS: mesma identidade das telas de recepção e atendimento.
+| Barra lateral escura, cartões arredondados e tipografia Inter / Plus Jakarta Sans.
+*/
+
+:root {
+    --ubs-ink: #0b1b2e;
+    --ubs-ink-2: #12263d;
+    --ubs-cyan: #12b8e6;
+    --sidebar-width: 18rem;
+}
+
+.fi-body {
+    @apply bg-slate-50;
+    font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Títulos */
+.fi-header-heading,
+.fi-section-header-heading,
+.fi-simple-header-heading,
+.fi-wi-stats-overview-stat-value,
+.fi-modal-heading {
+    font-family: 'Plus Jakarta Sans', var(--font-family), sans-serif;
+    letter-spacing: -.02em;
+}
+.fi-header-heading { @apply font-extrabold; }
+
+/* Barra lateral escura */
+.fi-sidebar {
+    background: var(--ubs-ink) !important;
+    @apply ring-0;
+}
+.fi-sidebar-header {
+    @apply border-b border-white/5 bg-transparent! px-6! shadow-none! ring-0!;
+}
+.fi-sidebar-nav { @apply px-4 py-6; }
+.fi-sidebar-group-label {
+    @apply text-[11px] font-semibold tracking-[.14em] text-slate-500 uppercase;
+}
+.fi-sidebar-group-btn .fi-icon { @apply text-slate-500; }
+.fi-sidebar-item-btn {
+    @apply rounded-xl px-3 py-2.5;
+    & .fi-icon { @apply text-slate-400; }
+}
+.fi-sidebar-item-label { @apply font-medium text-slate-300; }
+.fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn {
+    @apply hover:bg-white/5 focus-visible:bg-white/5;
+    &:hover .fi-sidebar-item-label, &:hover .fi-icon { @apply text-white; }
+}
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    @apply bg-white/10 shadow-inner shadow-white/5;
+    & .fi-icon { color: var(--ubs-cyan) !important; }
+    & > .fi-sidebar-item-label { @apply text-white!; }
+}
+.fi-sidebar-item-grouped-border-part,
+.fi-sidebar-item-grouped-border-part-not-first,
+.fi-sidebar-item-grouped-border-part-not-last { @apply bg-white/15!; }
+.fi-sidebar-footer { @apply border-t border-white/5 pt-4; }
+/* Usuário no rodapé da barra lateral */
+.fi-sidebar .fi-user-menu-trigger { @apply rounded-xl px-2 py-2 hover:bg-white/5; }
+.fi-sidebar .fi-user-menu-trigger-text { @apply text-sm font-semibold text-white!; }
+.fi-sidebar .fi-user-menu-trigger .fi-icon { @apply text-slate-400!; }
+
+/* Pesquisa da barra lateral */
+.fi-sidebar .fi-global-search-field .fi-input-wrp { @apply border-0 bg-white/10! ring-1 ring-white/10!; }
+.fi-sidebar .fi-global-search-field input { @apply text-white! placeholder:text-slate-400!; }
+.fi-sidebar .fi-global-search-field .fi-icon { @apply text-slate-400!; }
+
+/* Botão principal sempre azul com texto branco (contraste AA) */
+.fi-btn.fi-color-primary:not(.fi-outlined):not(.fi-link):not(.fi-ac-badge-btn),
+.fi-btn.fi-color-primary.fi-bg-color-400 {
+    background-color: #1b78c2 !important;
+    color: #fff !important;
+    box-shadow: 0 1px 2px rgb(21 99 165 / .3);
+    & .fi-icon { color: #fff !important; }
+    &:hover { background-color: #1563a5 !important; }
+}
+
+/* Conteúdo */
+.fi-main { @apply max-w-[1400px]; }
+.fi-header { @apply pb-2; }
+
+.fi-section:not(.fi-section-not-contained),
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-fo-repeater-item {
+    @apply rounded-2xl! border border-slate-200/80 shadow-[0_1px_2px_rgb(15_23_42/.04),0_4px_16px_-6px_rgb(15_23_42/.08)]! ring-0!;
+}
+.fi-section-header { @apply py-4; }
+
+.fi-wi-stats-overview-stat { @apply relative overflow-hidden p-5!; }
+.fi-wi-stats-overview-stat::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 h-1;
+    background: linear-gradient(90deg, #1b78c2, var(--ubs-cyan));
+    opacity: .85;
+}
+.fi-wi-stats-overview-stat-value { @apply text-3xl! font-extrabold!; }
+
+/* Tabelas */
+.fi-ta-header-cell { @apply bg-slate-50/80 text-[11px]! font-semibold! tracking-wider text-slate-500! uppercase; }
+.fi-ta-row { @apply transition; }
+
+/* Botões e campos */
+.fi-btn { @apply rounded-xl!; }
+.fi-input-wrp { @apply rounded-xl! shadow-xs; }
+.fi-badge { @apply rounded-md!; }
+
+/* Login do painel */
+.fi-simple-layout {
+    background:
+        radial-gradient(900px 520px at 85% 0%, rgb(27 120 194 / .28), transparent 60%),
+        radial-gradient(700px 420px at 0% 100%, rgb(18 184 230 / .12), transparent 60%),
+        #f8fafc;
+}
+.fi-simple-main { @apply rounded-2xl! shadow-[0_10px_30px_-12px_rgb(15_23_42/.25)]! ring-1! ring-slate-200!; }
+
+@media print {
+    .fi-sidebar, .fi-topbar, .fi-header-actions { display: none !important; }
+    .fi-main-ctn { padding: 0 !important; }
+}
